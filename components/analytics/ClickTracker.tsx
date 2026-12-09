@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { linkEvent, trackEvent } from "@/lib/analytics";
 import { captureAttribution, readAttribution } from "@/lib/attribution";
-import { withReferral } from "@/lib/referral";
+import { tagWhatsapp } from "@/lib/whatsapp-origin";
 
 /**
  * Mede os cliques que levam a um lead: WhatsApp, redes, e-mail e entradas no
@@ -27,13 +27,17 @@ export default function ClickTracker() {
       if (!(a instanceof HTMLAnchorElement)) return;
       const ev = linkEvent(a.href);
       if (!ev) return;
-      // Veio de indicação: o WhatsApp já sai dizendo de quem (lib/referral)
-      if (ev.name === "clique_whatsapp") {
-        const href = withReferral(a.href, readAttribution()?.ref);
-        if (href !== a.href) a.href = href;
-      }
       const origem =
         a.closest<HTMLElement>("[data-origem]")?.dataset.origem ?? "pagina";
+      // A mensagem sai com o botão e o canal da visita (lib/whatsapp-origin)
+      if (ev.name === "clique_whatsapp") {
+        const href = tagWhatsapp(a.href, {
+          origem,
+          pathname: window.location.pathname,
+          attribution: readAttribution(),
+        });
+        if (href !== a.href) a.href = href;
+      }
       trackEvent(ev.name, {
         ...ev.props,
         origem,

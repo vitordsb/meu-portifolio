@@ -15,6 +15,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { sendContactMessage } from "@/lib/actions";
 import { readAttribution } from "@/lib/attribution";
 import { linkEvent, trackEvent } from "@/lib/analytics";
+import { whatsappHref as genericWhatsappHref } from "@/lib/home-links";
+import { tagWhatsapp } from "@/lib/whatsapp-origin";
 
 type Step = "channel" | "email" | "thanks";
 
@@ -39,9 +41,9 @@ const CHANNELS = [
   },
 ] as const;
 
-/** Link do WhatsApp com a mensagem já escrita quando há assunto. */
+/** Link do WhatsApp com a mensagem já escrita (com o assunto, quando há). */
 function whatsappHref(subject: string | null, pt: boolean): string {
-  if (!subject) return WHATSAPP;
+  if (!subject) return genericWhatsappHref(pt);
   const text = pt
     ? `Olá! Vim pelo site e quero falar sobre: ${subject}.`
     : `Hi! I found your website and I'd like to talk about: ${subject}.`;
@@ -93,7 +95,13 @@ export default function ContactModal({
           pagina: window.location.pathname,
         });
       }
-      window.open(href, "_blank", "noopener,noreferrer");
+      // Mesma marca de origem dos botões do site (lib/whatsapp-origin)
+      const tagged = tagWhatsapp(href, {
+        origem: "contato",
+        pathname: window.location.pathname,
+        attribution: readAttribution(),
+      });
+      window.open(tagged, "_blank", "noopener,noreferrer");
       onClose();
     } else {
       setStep("email");

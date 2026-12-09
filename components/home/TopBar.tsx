@@ -182,7 +182,7 @@ export default function TopBar({
                   </ul>
                 </nav>
 
-                <div className="mt-8 grid gap-3">
+                <div data-origem="menu" className="mt-8 grid gap-3">
                   <a href={whatsappHref(pt)} target="_blank" rel="noopener noreferrer" className="btn btn-outlined h-14 rounded-none text-base">
                     <span className="inline-flex items-center gap-2">
                       <MessageCircle size={18} />

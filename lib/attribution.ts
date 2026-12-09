@@ -31,6 +31,30 @@ export type Attribution = {
   at?: string;
 };
 
+/**
+ * Sites que trazem visita, reconhecidos pelo endereço de quem mandou. `name`
+ * vai no e-mail do Vitor; `code` é a versão curta, no código de origem da
+ * mensagem do WhatsApp (lib/whatsapp-origin).
+ */
+const KNOWN_SITES: { re: RegExp; name: string; code: string }[] = [
+  { re: /(^|\.)google\./, name: "Google (busca)", code: "google" },
+  { re: /(^|\.)bing\.com$/, name: "Bing (busca)", code: "bing" },
+  { re: /duckduckgo\.com$/, name: "DuckDuckGo (busca)", code: "duckduckgo" },
+  { re: /(^|\.)linkedin\.com$|^lnkd\.in$/, name: "LinkedIn", code: "linkedin" },
+  { re: /(^|\.)instagram\.com$/, name: "Instagram", code: "instagram" },
+  { re: /(^|\.)facebook\.com$|^fb\.me$/, name: "Facebook", code: "facebook" },
+  { re: /(^|\.)(t\.co|x\.com|twitter\.com)$/, name: "X / Twitter", code: "x" },
+  { re: /(^|\.)youtube\.com$/, name: "YouTube", code: "youtube" },
+  { re: /(^|\.)github\.com$/, name: "GitHub", code: "github" },
+  { re: /chatgpt\.com$|chat\.openai\.com$/, name: "ChatGPT", code: "chatgpt" },
+  { re: /perplexity\.ai$/, name: "Perplexity", code: "perplexity" },
+  { re: /(^|\.)whatsapp\.com$|^wa\.me$/, name: "WhatsApp", code: "whatsapp" },
+];
+
+export function knownSite(host: string) {
+  return KNOWN_SITES.find((s) => s.re.test(host));
+}
+
 // ── Navegador ──────────────────────────────────────────────────────────────
 
 /** Roda uma vez por carregamento de página (ClickTracker). */

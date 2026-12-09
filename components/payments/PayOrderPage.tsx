@@ -8,6 +8,7 @@ import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SOCIALS } from "@/lib/deck-content";
 import { CNPJ } from "@/lib/email-layout";
+import { BRAND } from "@/lib/site";
 import PageHeader from "./PageHeader";
 import AfterPayment from "./AfterPayment";
 
@@ -154,7 +155,11 @@ export default function PayOrderPage() {
           <div role="alert" className="mt-5 text-sm text-on-surface-variant">
             <p>{error}</p>
             <a
-              href={SOCIALS.whatsapp}
+              href={`${SOCIALS.whatsapp}?text=${encodeURIComponent(
+                pt
+                  ? "Olá! Preciso de ajuda com um pagamento pelo site."
+                  : "Hi! I need help with a payment on the website.",
+              )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-1 inline-flex font-semibold text-on-surface underline underline-offset-4"
@@ -245,7 +250,9 @@ export default function PayOrderPage() {
             {pt
               ? "Pagamento seguro processado pelo Asaas."
               : "Secure payment processed by Asaas."}
-            <span className="whitespace-nowrap"> · CNPJ {CNPJ}</span>
+            {/* Espaço fora do nowrap: é onde a linha pode quebrar no celular */}
+            {" "}· {BRAND.legalName}{" "}
+            <span className="whitespace-nowrap">· CNPJ {CNPJ}</span>
           </span>
         </p>
         <p className="mt-2 text-center text-xs text-on-surface-variant">
