@@ -8,7 +8,7 @@ import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SOCIALS } from "@/lib/deck-content";
 import { CNPJ } from "@/lib/email-layout";
-import { BRAND } from "@/lib/site";
+import { ADDRESS_LINE, BRAND } from "@/lib/site";
 import PageHeader from "./PageHeader";
 import AfterPayment from "./AfterPayment";
 
@@ -252,7 +252,7 @@ export default function PayOrderPage() {
               : "Secure payment processed by Asaas."}
             {/* Espaço fora do nowrap: é onde a linha pode quebrar no celular */}
             {" "}· {BRAND.legalName}{" "}
-            <span className="whitespace-nowrap">· CNPJ {CNPJ}</span>
+            <span className="whitespace-nowrap">· CNPJ {CNPJ}</span> · {ADDRESS_LINE}
           </span>
         </p>
         <p className="mt-2 text-center text-xs text-on-surface-variant">

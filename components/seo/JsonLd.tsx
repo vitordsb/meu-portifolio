@@ -1,6 +1,6 @@
 import { SOCIALS } from "@/lib/deck-content";
 import { PACKAGES } from "@/lib/payments/packages";
-import { BRAND, CNPJ, SITE_URL } from "@/lib/site";
+import { ADDRESS, BRAND, CNPJ, SITE_URL } from "@/lib/site";
 
 /**
  * Dados estruturados (schema.org) pro Google entender a empresa e o que ela
@@ -20,6 +20,14 @@ const business = {
   alternateName: `${BRAND.name} · ${BRAND.descriptor.pt}`,
   legalName: BRAND.legalName,
   taxID: CNPJ,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: ADDRESS.street,
+    addressLocality: ADDRESS.city,
+    addressRegion: ADDRESS.state,
+    postalCode: ADDRESS.zip,
+    addressCountry: "BR",
+  },
   email: BRAND.email,
   description:
     "Criação de sites, landing pages, sistemas web e apps, do design ao deploy. Orçamento com IA em 2 minutos e serviços com preço fechado.",

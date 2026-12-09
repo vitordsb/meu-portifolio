@@ -23,6 +23,22 @@ export const BRAND = {
 export const CNPJ = "69.283.538/0001-57";
 
 /**
+ * Endereço do CNPJ na Receita, à vista no rodapé, em /servicos, em /pagar e
+ * nos Termos: quem vende pela internet tem que mostrar nome empresarial, CNPJ
+ * e endereço físico (Decreto 7.962/2013, art. 2º). Mudou na Receita, muda aqui.
+ */
+export const ADDRESS = {
+  street: "Av. Sete de Setembro, 2775",
+  district: "Rebouças",
+  city: "Curitiba",
+  state: "PR",
+  zip: "80230-010",
+} as const;
+
+/** "Av. Sete de Setembro, 2775, Rebouças, Curitiba/PR, CEP 80230-010" */
+export const ADDRESS_LINE = `${ADDRESS.street}, ${ADDRESS.district}, ${ADDRESS.city}/${ADDRESS.state}, CEP ${ADDRESS.zip}`;
+
+/**
  * Base da prévia de link (Open Graph). Página que define `openGraph` troca o
  * da raiz inteiro no Next, então cada uma espalha isto e põe título e texto
  * próprios. A imagem vem do opengraph-image.tsx da pasta da rota.

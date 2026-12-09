@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage, { Bullets, type LegalSection } from "@/components/legal/LegalPage";
-import { BRAND, CNPJ, OG_BASE, SITE_URL } from "@/lib/site";
+import { ADDRESS_LINE, BRAND, CNPJ, OG_BASE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Termos de Uso",
@@ -31,7 +31,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Este site é de {BRAND.legalName}, empresa inscrita no CNPJ {CNPJ}, que cria sites, sistemas e aplicativos.
+          Este site é de {BRAND.legalName}, empresa inscrita no CNPJ {CNPJ}, com sede na {ADDRESS_LINE}, que
+          cria sites, sistemas e aplicativos.
         </p>
         <p>
           Estes termos explicam as regras para usar o site e os serviços oferecidos nele. Ao usar o site, você
