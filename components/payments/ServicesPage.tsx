@@ -15,6 +15,7 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SOCIALS } from "@/lib/deck-content";
 import { CNPJ } from "@/lib/email-layout";
+import { BRAND } from "@/lib/site";
 import { GUARANTEE } from "@/lib/guarantee";
 import { WhatsappIcon } from "@/components/deck/SocialIcons";
 import { PACKAGES, type ServicePackage } from "@/lib/payments/packages";
@@ -319,7 +320,9 @@ export default function ServicesPage() {
             {pt
               ? "Pagamento seguro processado pelo Asaas. Seus dados de cartão não passam por este site."
               : "Secure payment processed by Asaas. Your card details never touch this site."}
-            <span className="whitespace-nowrap"> · CNPJ {CNPJ}</span>
+            {/* Espaço fora do nowrap: é onde a linha pode quebrar no celular */}
+            {" "}· {BRAND.legalName}{" "}
+            <span className="whitespace-nowrap">· CNPJ {CNPJ}</span>
           </span>
         </p>
         <p className="mt-2 text-center text-xs text-on-surface-variant">

@@ -8,6 +8,7 @@ import { FONT_LABELS, useFontScale } from "@/lib/font-scale";
 import { BRAND, CNPJ } from "@/lib/site";
 import { WORK_LINKS, l } from "@/lib/deck-content";
 import { whatsappHref } from "@/lib/home-links";
+import DirectContact from "@/components/contact/DirectContact";
 import { FRAME, Reveal } from "./ui";
 
 /** Convite final + rodapé de empresa (marca, CNPJ, contato, links). */
@@ -28,10 +29,10 @@ export default function HomeFooter() {
             </h2>
             <p className="mt-4 max-w-xl text-lg opacity-75">
               {pt
-                ? "Cada semana com site lento ou pedido perdido é cliente indo pro concorrente. Faça o orçamento grátis ou chame no WhatsApp: a gente responde em até 1 hora, em horário comercial."
-                : "Every week with a slow site or lost orders is customers going to a competitor. Get a free quote or message us on WhatsApp: we reply within 1 hour during business hours."}
+                ? "Cada semana com site lento ou pedido perdido é cliente indo pro concorrente. Faça o orçamento grátis ou chame no WhatsApp."
+                : "Every week with a slow site or lost orders is customers going to a competitor. Get a free quote or message us on WhatsApp."}
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div data-origem="home-fim" className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/orcamento"
                 className="inline-flex min-h-14 items-center justify-center gap-2 rounded-none bg-surface px-7 py-3 text-center text-base font-semibold text-on-surface transition-opacity hover:opacity-90"
@@ -49,6 +50,7 @@ export default function HomeFooter() {
                 {pt ? "Falar no WhatsApp" : "Chat on WhatsApp"}
               </a>
             </div>
+            <DirectContact pt={pt} dark className="mt-6 max-w-xl" />
           </div>
         </Reveal>
 
@@ -56,7 +58,13 @@ export default function HomeFooter() {
           <div>
             <p className="text-lg font-extrabold tracking-[-0.03em]">{BRAND.name}</p>
             <p className="mt-1 text-sm text-on-surface-variant">{BRAND.descriptor[language]}</p>
-            <p className="mt-4 text-sm text-on-surface-variant">CNPJ {CNPJ}</p>
+            {/* Nome empresarial e CNPJ à vista: exigência pra quem vende pela
+                internet (Decreto 7.962/2013, art. 2º). Falta o endereço. */}
+            <p className="mt-4 text-sm leading-relaxed text-on-surface-variant">
+              {BRAND.legalName}
+              <br />
+              CNPJ {CNPJ}
+            </p>
           </div>
           <nav aria-label={pt ? "Contratar" : "Hire us"}>
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-on-surface-variant">
@@ -87,7 +95,7 @@ export default function HomeFooter() {
               </li>
             </ul>
           </nav>
-          <div>
+          <div data-origem="rodape">
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-on-surface-variant">
               {pt ? "Contato" : "Contact"}
             </p>

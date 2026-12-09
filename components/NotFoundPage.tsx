@@ -222,7 +222,7 @@ export default function NotFoundPage() {
                 </Link>
               </li>
             ))}
-            <li className="flex">
+            <li className="flex" data-origem="404">
               <a
                 href={whatsappHref(pt)}
                 target="_blank"

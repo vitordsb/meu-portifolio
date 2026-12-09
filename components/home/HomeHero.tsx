@@ -6,6 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { HOME_HERO, TRUST } from "@/lib/home-content";
 import { COMPANIES } from "@/lib/companies";
 import { whatsappHref } from "@/lib/home-links";
+import DirectContact from "@/components/contact/DirectContact";
 import { FRAME } from "./ui";
 import ClayMockup from "./ClayMockup";
 import { PROJECT_SHOTS } from "@/lib/project-shots";
@@ -38,7 +39,7 @@ export default function HomeHero({ delivered }: { delivered: number }) {
             {HOME_HERO.lead[language]}
           </p>
 
-          <div className="hero-enter mt-9 flex flex-col gap-3 [--enter:1] sm:flex-row sm:flex-wrap">
+          <div data-origem="home-topo" className="hero-enter mt-9 flex flex-col gap-3 [--enter:1] sm:flex-row sm:flex-wrap">
             <Link
               href="/orcamento"
               className="btn btn-filled h-auto min-h-14 whitespace-normal rounded-none px-7 py-3 text-center text-base sm:whitespace-nowrap"
@@ -60,13 +61,8 @@ export default function HomeHero({ delivered }: { delivered: number }) {
               </span>
             </a>
           </div>
-          {/* Promessa de resposta (21/out/2026): quem responde em até 1 hora
-              fecha muito mais conversa que quem demora (HBR, 2011) */}
-          <p className="hero-enter mt-3 text-sm text-on-surface-variant [--enter:1]">
-            {pt
-              ? "A gente responde no WhatsApp em até 1 hora, em horário comercial."
-              : "We reply on WhatsApp within 1 hour during business hours."}
-          </p>
+          {/* Quem responde e em quanto tempo, junto dos botões */}
+          <DirectContact pt={pt} className="hero-enter mt-4 max-w-xl [--enter:1]" />
 
           <ul className="hero-enter mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm text-on-surface-variant [--enter:2]">
             {TRUST.map((t) => {

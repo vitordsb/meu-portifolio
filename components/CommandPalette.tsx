@@ -30,6 +30,10 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useContactModal } from "@/contexts/ContactModalContext";
 import { linkEvent, trackEvent } from "@/lib/analytics";
+import { readAttribution } from "@/lib/attribution";
+import { SOCIALS } from "@/lib/deck-content";
+import { whatsappHref } from "@/lib/home-links";
+import { tagWhatsapp } from "@/lib/whatsapp-origin";
 import { scoreItem } from "@/lib/search";
 import {
   SEARCH_INTENTS,
@@ -130,8 +134,17 @@ export default function CommandPalette({
         if (ev) {
           trackEvent(ev.name, { ...ev.props, origem: "busca", pagina: pathname });
         }
-        if (action.kind === "route") router.push(action.href);
-        else window.open(action.href, "_blank", "noopener,noreferrer");
+        if (action.kind === "route") {
+          router.push(action.href);
+          break;
+        }
+        let href = action.href;
+        // WhatsApp pela busca: mensagem pronta e código de origem, como nos botões
+        if (ev?.name === "clique_whatsapp") {
+          if (href === SOCIALS.whatsapp) href = whatsappHref(language === "pt");
+          href = tagWhatsapp(href, { origem: "busca", pathname, attribution: readAttribution() });
+        }
+        window.open(href, "_blank", "noopener,noreferrer");
         break;
       }
       case "contact":

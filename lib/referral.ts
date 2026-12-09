@@ -42,25 +42,6 @@ export function referrerName(ref: string | undefined): string | null {
   return words.map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 }
 
-/**
- * Conversa de WhatsApp não leva a origem do lead, então quem veio de
- * indicação já chega dizendo de quem. A pessoa vê o texto antes de enviar.
- */
-export function withReferral(href: string, ref: string | undefined): string {
-  const who = referrerName(ref);
-  if (!who) return href;
-  try {
-    const url = new URL(href);
-    const text = url.searchParams.get("text");
-    if (!text || text.includes(who)) return href;
-    // encodeURIComponent, como nos outros links: o "+" do searchParams pode
-    // aparecer literal na mensagem
-    return `${url.origin}${url.pathname}?text=${encodeURIComponent(`${text} (Indicação de ${who})`)}`;
-  } catch {
-    return href;
-  }
-}
-
 /** Mensagem que quem indica manda pro amigo, com o link dentro. */
 export function referralMessage(link: string, pt: boolean): string {
   return pt

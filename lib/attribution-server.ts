@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { REFERRAL_REWARD, referrerName } from "@/lib/referral";
 import { cleanLine } from "@/lib/sanitize";
+import { knownSite } from "@/lib/attribution";
 
 /**
  * Origem do lead no servidor: valida o que veio do navegador (não confiável)
@@ -28,21 +29,6 @@ export const AttributionSchema = z
   })
   .partial();
 
-const KNOWN: [RegExp, string][] = [
-  [/(^|\.)google\./, "Google (busca)"],
-  [/(^|\.)bing\.com$/, "Bing (busca)"],
-  [/duckduckgo\.com$/, "DuckDuckGo (busca)"],
-  [/(^|\.)linkedin\.com$|^lnkd\.in$/, "LinkedIn"],
-  [/(^|\.)instagram\.com$/, "Instagram"],
-  [/(^|\.)facebook\.com$|^fb\.me$/, "Facebook"],
-  [/(^|\.)(t\.co|x\.com|twitter\.com)$/, "X / Twitter"],
-  [/(^|\.)youtube\.com$/, "YouTube"],
-  [/(^|\.)github\.com$/, "GitHub"],
-  [/chatgpt\.com$|chat\.openai\.com$/, "ChatGPT"],
-  [/perplexity\.ai$/, "Perplexity"],
-  [/(^|\.)whatsapp\.com$|^wa\.me$/, "WhatsApp"],
-];
-
 /** Uma linha legível pro e-mail do Vitor. */
 export function describeAttribution(raw: unknown): string {
   const parsed = AttributionSchema.safeParse(raw);
@@ -62,7 +48,7 @@ export function describeAttribution(raw: unknown): string {
     );
   }
   if (a.referrer) {
-    const name = KNOWN.find(([re]) => re.test(a.referrer!))?.[1];
+    const name = knownSite(a.referrer)?.name;
     parts.push(name ? `${name}, via ${a.referrer}` : `site ${a.referrer}`);
   }
 

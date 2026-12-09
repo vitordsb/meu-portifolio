@@ -7,6 +7,7 @@ import { COMPANIES } from "@/lib/companies";
 import { CNPJ } from "@/lib/email-layout";
 import { GUARANTEE, GUARANTEE_ANSWER } from "@/lib/guarantee";
 import { whatsappHref } from "@/lib/home-links";
+import DirectContact from "@/components/contact/DirectContact";
 import { nichePagesOf } from "@/lib/service-pages";
 import type { ServicePageData } from "@/lib/service-pages-data";
 
@@ -85,9 +86,7 @@ export default function ServiceTypePage({ data: d }: { data: ServicePageData }) 
             </span>
           </a>
         </div>
-        <p className="mt-3 text-sm text-on-surface-variant">
-          A gente responde no WhatsApp em até 1 hora, em horário comercial.
-        </p>
+        <DirectContact pt className="mt-4 max-w-xl" />
 
         {/* ── Pra quem é + preço ───────────────────────────────────────── */}
         <section className="mt-16 grid gap-10 lg:grid-cols-[1.2fr_1fr]" aria-labelledby="pra-quem">
