@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage, { Bullets, type LegalSection } from "@/components/legal/LegalPage";
-import { BRAND, CNPJ, OG_BASE, SITE_URL } from "@/lib/site";
+import { ADDRESS_LINE, BRAND, CNPJ, OG_BASE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           O responsável pelos seus dados (o &quot;controlador&quot;, na LGPD) é {BRAND.legalName}, empresa inscrita no
-          CNPJ {CNPJ}, dona do site vitordsb.com.br.
+          CNPJ {CNPJ}, com sede na {ADDRESS_LINE}, dona do site vitordsb.com.br.
         </p>
         <p>
           Para qualquer assunto sobre os seus dados, fale com o encarregado de dados pelo e-mail{" "}

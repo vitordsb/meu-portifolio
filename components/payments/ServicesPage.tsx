@@ -15,7 +15,7 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 import { SOCIALS } from "@/lib/deck-content";
 import { CNPJ } from "@/lib/email-layout";
-import { BRAND } from "@/lib/site";
+import { ADDRESS_LINE, BRAND } from "@/lib/site";
 import { GUARANTEE } from "@/lib/guarantee";
 import { WhatsappIcon } from "@/components/deck/SocialIcons";
 import { PACKAGES, type ServicePackage } from "@/lib/payments/packages";
@@ -322,7 +322,7 @@ export default function ServicesPage() {
               : "Secure payment processed by Asaas. Your card details never touch this site."}
             {/* Espaço fora do nowrap: é onde a linha pode quebrar no celular */}
             {" "}· {BRAND.legalName}{" "}
-            <span className="whitespace-nowrap">· CNPJ {CNPJ}</span>
+            <span className="whitespace-nowrap">· CNPJ {CNPJ}</span> · {ADDRESS_LINE}
           </span>
         </p>
         <p className="mt-2 text-center text-xs text-on-surface-variant">

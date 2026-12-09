@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import PageHeader from "@/components/payments/PageHeader";
 import PortugueseOnly from "@/components/PortugueseOnly";
-import { BRAND, CNPJ } from "@/lib/site";
+import { ADDRESS_LINE, BRAND, CNPJ } from "@/lib/site";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
@@ -74,7 +74,7 @@ export default function LegalPage({
 
         <footer className="mt-16 border-t border-outline-variant pt-8 text-base text-on-surface-variant">
           <p>
-            {BRAND.legalName} · CNPJ {CNPJ} ·{" "}
+            {BRAND.legalName} · CNPJ {CNPJ} · {ADDRESS_LINE} ·{" "}
             <a href={`mailto:${BRAND.email}`} className="underline">
               {BRAND.email}
             </a>

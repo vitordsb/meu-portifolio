@@ -5,7 +5,7 @@ import { MessageCircle, Sparkles } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { FONT_LABELS, useFontScale } from "@/lib/font-scale";
-import { BRAND, CNPJ } from "@/lib/site";
+import { ADDRESS_LINE, BRAND, CNPJ } from "@/lib/site";
 import { WORK_LINKS, l } from "@/lib/deck-content";
 import { whatsappHref } from "@/lib/home-links";
 import DirectContact from "@/components/contact/DirectContact";
@@ -58,12 +58,14 @@ export default function HomeFooter() {
           <div>
             <p className="text-lg font-extrabold tracking-[-0.03em]">{BRAND.name}</p>
             <p className="mt-1 text-sm text-on-surface-variant">{BRAND.descriptor[language]}</p>
-            {/* Nome empresarial e CNPJ à vista: exigência pra quem vende pela
-                internet (Decreto 7.962/2013, art. 2º). Falta o endereço. */}
+            {/* Nome empresarial, CNPJ e endereço à vista: exigência pra quem
+                vende pela internet (Decreto 7.962/2013, art. 2º) */}
             <p className="mt-4 text-sm leading-relaxed text-on-surface-variant">
               {BRAND.legalName}
               <br />
               CNPJ {CNPJ}
+              <br />
+              {ADDRESS_LINE}
             </p>
           </div>
           <nav aria-label={pt ? "Contratar" : "Hire us"}>
