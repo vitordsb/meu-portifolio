@@ -12,7 +12,7 @@ import { SITE_URL } from "@/lib/site";
  * Página para recrutadores. Fica fora do grupo (vendas) e do SiteShell de
  * propósito: aqui não entra preço, orçamento nem botão de WhatsApp comercial.
  *
- * O hero abre com um fato que só serve para mim (a reescrita da MTC) e uma
+ * O hero abre com o que eu entrego (do design system ao app na loja) e uma
  * foto real, não com cargo genérico em letra gigante. O componente que troca de
  * marca fica no case do design system, onde ele prova o que o texto diz.
  */
@@ -135,8 +135,8 @@ export default function DevPage() {
 
       <main>
         {/*
-          Hero: em vez do cargo em letras gigantes (que qualquer um poderia
-          escrever), a frase que só eu posso dizer. O cargo fica no h1 para busca.
+          Hero: o cargo fica no h1 para busca; a frase grande diz o que eu
+          entrego de ponta a ponta, em vez de repetir o cargo em letras gigantes.
         */}
         <section
           aria-labelledby="hero-title"
@@ -147,11 +147,11 @@ export default function DevPage() {
               Engenheiro de software frontend e mobile
             </h1>
             <p className={`${display} mt-6 max-w-[17ch] text-[clamp(2.6rem,5.8vw,5rem)] font-semibold leading-[1.02] tracking-[-0.015em]`}>
-              Reescrevi sozinho a plataforma de uma mesa de trading e desliguei o sistema antigo em outubro de 2026.
+              Do design system ao app publicado na loja, em React e React Native.
             </p>
             <p className="mt-8 max-w-[54ch] text-lg leading-relaxed text-on-surface-variant">
-              3 anos colocando produto web e mobile em produção com {stackLine}. Também desenvolvo o app da ArqDoor,
-              publicado na Google Play. Aberto a vagas, remoto ou híbrido, a partir de Cotia, SP.
+              3 anos colocando produto web e mobile em produção com {stackLine}. Aberto a vagas, remoto ou
+              híbrido, a partir de Cotia, SP.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
