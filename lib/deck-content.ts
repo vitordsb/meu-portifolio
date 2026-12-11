@@ -56,8 +56,8 @@ export const HERO = {
     pt: "Do Figma ao deploy: software completo, com obsessão pela experiência do usuário.",
     en: "From Figma to deploy: complete software, obsessed with user experience.",
   },
-  /** Anos de carreira, igual à bio ("+5 anos"). Projetos e cursos vêm do banco. */
-  years: 5,
+  /** Anos de carreira profissional (desde ago/2023), igual ao CV e ao LinkedIn. Projetos e cursos vêm do banco. */
+  years: 3,
 };
 
 /**

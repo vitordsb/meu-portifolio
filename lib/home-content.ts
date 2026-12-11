@@ -101,8 +101,8 @@ export const ENGAGEMENTS: {
       role: { pt: "UI/UX designer e engenheiro de software", en: "UI/UX designer and software engineer" },
     },
     text: {
-      pt: "Mais de 5 anos desenhando e construindo produtos digitais. Entra no seu time pra destravar o que está parado ou cobrir o que falta, do design ao código.",
-      en: "5+ years designing and building digital products. Joins your team to unblock what's stuck or cover what's missing, from design to code.",
+      pt: "Mais de 3 anos construindo produtos digitais em produção. Entra no seu time pra destravar o que está parado ou cobrir o que falta, do design ao código.",
+      en: "3+ years building digital products in production. Joins your team to unblock what's stuck or cover what's missing, from design to code.",
     },
   },
   {

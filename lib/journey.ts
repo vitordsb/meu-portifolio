@@ -2,7 +2,8 @@
  * Linha do tempo do painel "Conheça sobre mim" (etiqueta "Pessoal"), aberto
  * pela sessão Trajetória. Fixa no código, como o resto da home.
  *
- * Marcos e períodos informados pelo Vitor em 01/out/2026. A lista é exibida
+ * Marcos e períodos informados pelo Vitor em 01/out/2026 e alinhados em
+ * 11/dez/2026 com o CV e o LinkedIn (mesmas datas da página /dev). A lista é exibida
  * do mais recente pro mais antigo (ordenada por `start`), igual à Experiência.
  */
 
@@ -40,8 +41,9 @@ const ITEMS: JourneyItem[] = [
   {
     id: "egp",
     kind: "trabalho",
-    start: "2022-01",
-    period: { pt: "Jan/2022 - Dez/2023", en: "Jan/2022 - Dec/2023" },
+    start: "2023-08",
+    current: true,
+    period: { pt: "Ago/2023 - Hoje", en: "Aug/2023 - Now" },
     title: "Grupo EGP",
     detail: {
       pt: "Contrato como full-stack: sistemas internos, site e plataforma IoT.",
@@ -51,8 +53,8 @@ const ITEMS: JourneyItem[] = [
   {
     id: "rio-branco",
     kind: "estudo",
-    start: "2023-01",
-    period: { pt: "Jan/2023 - Dez/2025", en: "Jan/2023 - Dec/2025" },
+    start: "2024-02",
+    period: { pt: "Fev/2024 - Dez/2025", en: "Feb/2024 - Dec/2025" },
     title: "Faculdades Integradas Rio Branco, Cotia",
     detail: {
       pt: "Gestão de Sistemas de Informação.",
@@ -63,7 +65,8 @@ const ITEMS: JourneyItem[] = [
     id: "arqdoor",
     kind: "trabalho",
     start: "2025-04",
-    period: { pt: "Abr/2025 - Abr/2026", en: "Apr/2025 - Apr/2026" },
+    current: true,
+    period: { pt: "Abr/2025 - Hoje", en: "Apr/2025 - Now" },
     title: "ArqDoor",
     detail: {
       pt: "Engenharia full-stack: arquitetura, web, app mobile e API.",
@@ -85,9 +88,9 @@ const ITEMS: JourneyItem[] = [
   {
     id: "mtc",
     kind: "trabalho",
-    start: "2026-04",
+    start: "2026-06",
     current: true,
-    period: { pt: "Abr/2026 - Hoje", en: "Apr/2026 - Now" },
+    period: { pt: "Jun/2026 - Hoje", en: "Jun/2026 - Now" },
     title: "MTC Prop",
     detail: {
       pt: "Contrato na área de membros, de ponta a ponta.",
@@ -97,9 +100,8 @@ const ITEMS: JourneyItem[] = [
   {
     id: "zuptos",
     kind: "trabalho",
-    start: "2026-06",
-    current: true,
-    period: { pt: "Jun/2026 - Hoje", en: "Jun/2026 - Now" },
+    start: "2025-11",
+    period: { pt: "Nov/2025 - Out/2026", en: "Nov/2025 - Oct/2026" },
     title: "Zuptos",
     detail: {
       pt: "Contrato no front-end da plataforma de infoprodutos.",
