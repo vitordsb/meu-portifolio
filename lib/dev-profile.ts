@@ -11,9 +11,9 @@
 
 export const DEV_PROFILE = {
   name: "Vitor de Souza Barreto",
-  title: "Engenheiro de Software · Frontend e Mobile",
+  title: "Engenheiro de Software, frontend e mobile",
   stackLine: "React, Next.js, React Native e TypeScript",
-  location: "Cotia, SP · remoto ou híbrido",
+  location: "Cotia, SP. Remoto ou híbrido.",
   summary:
     "Engenheiro de Software com 3 anos construindo produtos web e mobile em produção. Hoje sou o único engenheiro da plataforma de uma mesa proprietária de trading, onde reescrevi o sistema do zero, criei um design system que atende duas marcas com um único código e desliguei o legado. Também desenvolvo o app mobile da ArqDoor, publicado na Google Play.",
   links: {
@@ -70,7 +70,7 @@ export const DEV_CASES: DevCase[] = [
   },
   {
     id: "mtc",
-    kicker: "MTC Prop e MTC Global · jun/2026 até hoje",
+    kicker: "MTC Prop e MTC Global, desde jun/2026",
     title: "Reescrita da plataforma de uma mesa proprietária de trading",
     context:
       "Assumi como único engenheiro três aplicações em produção (Next.js, NestJS, Prisma e Supabase) com integrações de pagamento e com a plataforma de trading. A empresa opera duas marcas e o sistema não acompanhava.",
@@ -90,7 +90,7 @@ export const DEV_CASES: DevCase[] = [
   },
   {
     id: "arqdoor",
-    kicker: "ArqDoor · abr/2025 até hoje",
+    kicker: "ArqDoor, desde abr/2025",
     title: "App mobile e web de um SaaS para arquitetos",
     context:
       "Plataforma que formaliza a relação entre arquitetos e clientes: propostas, contratos, mensagens e pagamentos.",
