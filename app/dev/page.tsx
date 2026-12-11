@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
-import photo from "@/app/(public)/images/vitor-perfil.jpg";
+import portrait from "@/app/(public)/images/fotoPerfil-recorte.png";
 import MtcDiagram from "@/components/dev/MtcDiagram";
 import TokenPlayground from "@/components/dev/TokenPlayground";
 import { DEV_CASES, DEV_EDUCATION, DEV_JOBS, DEV_PROFILE, DEV_SKILLS, type DevCase } from "@/lib/dev-profile";
@@ -11,9 +12,17 @@ import { SITE_URL } from "@/lib/site";
  * Página para recrutadores. Fica fora do grupo (vendas) e do SiteShell de
  * propósito: aqui não entra preço, orçamento nem botão de WhatsApp comercial.
  *
- * O que ela tem de próprio é o hero: em vez de dizer "faço design system", um
- * componente de verdade troca de marca e de modo na frente do recrutador.
+ * O hero abre com um fato que só serve para mim (a reescrita da MTC) e uma
+ * foto real, não com cargo genérico em letra gigante. O componente que troca de
+ * marca fica no case do design system, onde ele prova o que o texto diz.
  */
+
+/**
+ * Archivo com eixo de largura: os títulos saem levemente condensados, o que dá
+ * à página uma voz própria sem trocar a Inter do corpo de texto.
+ */
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap" });
+const display = `${archivo.className} [font-variation-settings:'wdth'_82]`;
 
 const TITLE = `${DEV_PROFILE.name} | Engenheiro de Software Frontend e Mobile`;
 const DESCRIPTION =
@@ -50,7 +59,7 @@ function Action({ href, children, primary }: { href: string; children: React.Rea
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={[
-        "inline-flex items-center rounded-full px-5 py-2.5 text-sm font-semibold transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface",
+        "inline-flex items-center rounded-md px-5 py-2.5 text-sm font-semibold transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface",
         primary ? "bg-on-surface text-surface hover:opacity-80" : "border border-outline-variant hover:border-on-surface",
       ].join(" ")}
     >
@@ -64,7 +73,7 @@ function CaseText({ c }: { c: DevCase }) {
     <div className="flex max-w-xl flex-col gap-6">
       <div>
         <p className="text-sm text-on-surface-variant">{c.kicker}</p>
-        <h3 id={`case-${c.id}`} className="mt-2 text-3xl font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-4xl">
+        <h3 id={`case-${c.id}`} className={`${display} mt-2 text-3xl font-bold leading-[1.05] tracking-[-0.015em] sm:text-4xl`}>
           {c.title}
         </h3>
         <p className="mt-4 text-lg leading-relaxed text-on-surface-variant">{c.context}</p>
@@ -101,7 +110,7 @@ function CaseText({ c }: { c: DevCase }) {
 }
 
 export default function DevPage() {
-  const { name, title, stackLine, location, summary, links, languages } = DEV_PROFILE;
+  const { name, stackLine, links, languages } = DEV_PROFILE;
   const mtc = DEV_CASES.find((c) => c.id === "mtc")!;
   const arqdoor = DEV_CASES.find((c) => c.id === "arqdoor")!;
   const ds = DEV_CASES.find((c) => c.id === "design-system")!;
@@ -125,35 +134,25 @@ export default function DevPage() {
       </header>
 
       <main>
-        {/* Hero: quem eu sou à esquerda, a prova funcionando à direita */}
-        <section aria-labelledby="hero-title" className="container grid gap-12 pb-20 pt-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pt-16">
-          <div>
-            <div className="flex items-center gap-4">
-              <Image
-                src={photo}
-                alt={`Foto de ${name}`}
-                width={72}
-                height={72}
-                priority
-                className="size-[72px] rounded-full object-cover"
-              />
-              <div className="text-sm">
-                <p className="flex items-center gap-2 font-semibold">
-                  <span className="relative flex size-2.5" aria-hidden="true">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-60 motion-reduce:animate-none" />
-                    <span className="relative inline-flex size-2.5 rounded-full bg-[#16a34a]" />
-                  </span>
-                  Aberto a vagas
-                </p>
-                <p className="text-on-surface-variant">{location}</p>
-              </div>
-            </div>
-
-            <h1 id="hero-title" className="mt-8 text-[clamp(2.75rem,7vw,5.5rem)] font-black leading-[0.95] tracking-[-0.045em]">
-              {title}
+        {/*
+          Hero: em vez do cargo em letras gigantes (que qualquer um poderia
+          escrever), a frase que só eu posso dizer. O cargo fica no h1 para busca.
+        */}
+        <section
+          aria-labelledby="hero-title"
+          className="container grid gap-10 pb-16 pt-8 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-16 lg:pb-20 lg:pt-12"
+        >
+          <div className="lg:pb-4">
+            <h1 id="hero-title" className="text-lg font-semibold">
+              {name}, engenheiro de software frontend e mobile
             </h1>
-            <p className="mt-5 text-xl text-on-surface-variant sm:text-2xl">{stackLine}</p>
-            <p className="mt-8 max-w-[60ch] text-lg leading-relaxed">{summary}</p>
+            <p className={`${display} mt-6 max-w-[17ch] text-[clamp(2.6rem,5.8vw,5rem)] font-semibold leading-[1.02] tracking-[-0.015em]`}>
+              Reescrevi sozinho a plataforma de uma mesa de trading e desliguei o sistema antigo em outubro de 2026.
+            </p>
+            <p className="mt-8 max-w-[54ch] text-lg leading-relaxed text-on-surface-variant">
+              3 anos colocando produto web e mobile em produção com {stackLine}. Também desenvolvo o app da ArqDoor,
+              publicado na Google Play. Aberto a vagas, remoto ou híbrido, a partir de Cotia, SP.
+            </p>
 
             <div className="mt-10 flex flex-wrap gap-3">
               <Action href={links.cv} primary>
@@ -165,7 +164,16 @@ export default function DevPage() {
             </div>
           </div>
 
-          <TokenPlayground />
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden rounded-md bg-[#e2ac2f] lg:mx-0 lg:ml-auto">
+            <Image
+              src={portrait}
+              alt={`Foto de ${name}`}
+              fill
+              priority
+              sizes="(min-width: 1024px) 440px, 90vw"
+              className="object-contain object-bottom pt-6"
+            />
+          </div>
         </section>
 
         {/* Onde trabalho hoje: prova social antes dos detalhes */}
@@ -189,7 +197,7 @@ export default function DevPage() {
         </section>
 
         <section aria-labelledby="trabalho" className="container py-24">
-          <h2 id="trabalho" className="max-w-2xl text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+          <h2 id="trabalho" className={`${display} max-w-2xl text-4xl font-bold tracking-[-0.02em] sm:text-5xl`}>
             Trabalho em produção
           </h2>
           <p className="mt-4 max-w-2xl text-lg text-on-surface-variant">
@@ -224,41 +232,17 @@ export default function DevPage() {
 
           <article
             aria-labelledby={`case-${ds.id}`}
-            className="mt-24 flex flex-col gap-6 rounded-3xl bg-on-surface p-8 text-surface sm:p-12"
+            className="mt-24 grid gap-10 border-t border-outline-variant pt-24 lg:grid-cols-2 lg:gap-16"
           >
-            <p className="text-sm opacity-70">{ds.kicker}</p>
-            <h3 id={`case-${ds.id}`} className="max-w-2xl text-3xl font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-4xl">
-              {ds.title}: o componente do topo da página
-            </h3>
-            <p className="max-w-2xl text-lg leading-relaxed opacity-80">{ds.context}</p>
-            <ul className="grid gap-3 sm:grid-cols-3">
-              {ds.result.map((r) => (
-                <li key={r} className="rounded-2xl border border-surface/20 p-4 leading-snug">
-                  {r}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-3">
-              {ds.links?.map((l, i) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={[
-                    "inline-flex items-center rounded-full px-5 py-2.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface",
-                    i === 0 ? "bg-surface text-on-surface" : "border border-surface/40 hover:border-surface",
-                  ].join(" ")}
-                >
-                  {l.label}
-                </a>
-              ))}
+            <CaseText c={ds} />
+            <div className="lg:pt-10">
+              <TokenPlayground />
             </div>
           </article>
         </section>
 
         <section aria-labelledby="trajetoria" className="container py-24">
-          <h2 id="trajetoria" className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+          <h2 id="trajetoria" className={`${display} text-4xl font-bold tracking-[-0.02em] sm:text-5xl`}>
             Trajetória
           </h2>
           <ol className="mt-12 max-w-3xl border-l-2 border-outline-variant">
@@ -286,7 +270,7 @@ export default function DevPage() {
         <section aria-labelledby="stack" className="border-t border-outline-variant">
           <div className="container grid gap-12 py-24 lg:grid-cols-[1fr_2fr]">
             <div>
-              <h2 id="stack" className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+              <h2 id="stack" className={`${display} text-4xl font-bold tracking-[-0.02em] sm:text-5xl`}>
                 Stack
               </h2>
               <div className="mt-8 flex flex-col gap-2 text-on-surface-variant">
@@ -309,19 +293,19 @@ export default function DevPage() {
 
         <section aria-labelledby="contato" className="bg-on-surface text-surface">
           <div className="container flex flex-col gap-8 py-24 lg:flex-row lg:items-end lg:justify-between">
-            <h2 id="contato" className="max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-black leading-[1] tracking-[-0.04em]">
+            <h2 id="contato" className={`${display} max-w-2xl text-[clamp(2.25rem,5vw,4rem)] font-bold leading-[1] tracking-[-0.02em]`}>
               Tem uma vaga de frontend ou mobile? Vamos conversar.
             </h2>
             <div className="flex flex-wrap gap-3">
               <a
                 href={`mailto:${links.email}`}
-                className="inline-flex items-center rounded-full bg-surface px-6 py-3 font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
+                className="inline-flex items-center rounded-md bg-surface px-6 py-3 font-semibold text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
               >
                 {links.email}
               </a>
               <a
                 href={links.cv}
-                className="inline-flex items-center rounded-full border border-surface/40 px-6 py-3 font-semibold hover:border-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
+                className="inline-flex items-center rounded-md border border-surface/40 px-6 py-3 font-semibold hover:border-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-surface"
               >
                 Baixar CV
               </a>

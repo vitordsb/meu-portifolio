@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from "react";
 
 /**
- * Demo do hero da /dev: um componente do design system multimarca que troca de
+ * Demo do case de design system na /dev: um componente do design system multimarca que troca de
  * marca e de modo só por tokens. O recrutador mexe e vê o argumento, em vez de
  * ler sobre ele. Cores iguais às de src/tokens/brands.ts do repositório
  * vitordsb/multibrand-design-system.
@@ -71,7 +71,7 @@ function Segmented<T extends string>({
   onChange: (v: T) => void;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-outline-variant bg-surface p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex rounded-md border border-outline-variant bg-surface p-1">
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -82,7 +82,7 @@ function Segmented<T extends string>({
             aria-checked={active}
             onClick={() => onChange(o.value)}
             className={[
-              "rounded-full px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface",
+              "rounded px-4 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface",
               active ? "bg-on-surface text-surface" : "text-on-surface-variant hover:text-on-surface",
             ].join(" ")}
           >
@@ -144,7 +144,7 @@ export default function TokenPlayground() {
 
       <div
         style={{ ...vars, background: "var(--pg-bg)", fontFamily: t.font }}
-        className="rounded-[28px] p-5 transition-[background-color] duration-300 motion-reduce:transition-none sm:p-8"
+        className="rounded-md p-5 transition-[background-color] duration-300 motion-reduce:transition-none sm:p-8"
       >
         <div
           style={{
@@ -191,7 +191,7 @@ export default function TokenPlayground() {
 
         <dl
           style={{ color: "var(--pg-muted)" }}
-          className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1.5 font-mono text-xs"
+          className="mt-5 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm tabular-nums"
           aria-live="polite"
         >
           {shown.map(([k, v]) => (
@@ -207,7 +207,7 @@ export default function TokenPlayground() {
       </div>
 
       <figcaption className="text-sm leading-relaxed text-on-surface-variant">
-        Componente do meu design system. Troque a marca: o código do componente é o mesmo, só os tokens mudam.{" "}
+        Troque a marca ou o modo: o código do componente é o mesmo, só os tokens mudam.{" "}
         <a
           href="https://vitordsb.github.io/multibrand-design-system/"
           target="_blank"
