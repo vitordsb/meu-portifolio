@@ -57,6 +57,7 @@ export const UMAMI_WEBSITE_ID = "63db9b7a-7930-428e-9640-5bc2f9b867c7";
  *  venda vêm logo depois da home: é por elas que chega cliente. */
 export const INDEXED_PAGES: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
+  { path: "/dev", priority: 0.9 },
   { path: "/servicos", priority: 0.9 },
   { path: "/orcamento", priority: 0.9 },
   { path: "/raio-x", priority: 0.9 },
