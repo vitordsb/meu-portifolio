@@ -22,7 +22,7 @@ export const DEV_PROFILE = {
     email: "vitordsb2019@gmail.com",
     cv: "/dev/cv-vitor-barreto.pdf",
   },
-  languages: "Português nativo · Inglês básico",
+  languages: "Português nativo e inglês básico",
 } as const;
 
 export type DevCase = {
@@ -56,7 +56,7 @@ export const DEV_CASES: DevCase[] = [
       "Storybook publicado, com troca de marca e de modo na barra",
       "3 ADRs registrando as decisões",
     ],
-    stack: "React 19 · TypeScript · Vite · Storybook · Vitest · axe-core · GitHub Actions",
+    stack: "React 19, TypeScript, Vite, Storybook, Vitest, axe-core, GitHub Actions",
     image: {
       src: "/dev/design-system.png",
       alt: "A mesma tela de assinatura nas marcas Aurora e Terra, nos modos claro e escuro",
@@ -85,7 +85,7 @@ export const DEV_CASES: DevCase[] = [
       "Mais de 1.000 casos de teste automatizados e E2E com Playwright",
       "11 decisões de arquitetura registradas (ADRs) e 113 specs",
     ],
-    stack: "React · TypeScript · Vite · Storybook · Fastify · Prisma · PostgreSQL · BullMQ · Sentry",
+    stack: "React, TypeScript, Vite, Storybook, Fastify, Prisma, PostgreSQL, BullMQ, Sentry",
     privateNote: "Código de cliente, em repositório privado. Detalhes técnicos em entrevista.",
   },
   {
@@ -103,7 +103,7 @@ export const DEV_CASES: DevCase[] = [
       "App publicado na Google Play",
       "Cerca de 3.200 testes automatizados entre web, mobile e backend",
     ],
-    stack: "React Native · Expo · React · TypeScript · Vite · Node.js · Express · MySQL",
+    stack: "React Native, Expo, React, TypeScript, Vite, Node.js, Express, MySQL",
     image: {
       src: "/projects/arqdoor-app.jpg",
       alt: "Arte de divulgação do app ArqDoor",
@@ -127,26 +127,26 @@ export type DevJob = {
 export const DEV_JOBS: DevJob[] = [
   {
     company: "MTC Prop e MTC Global",
-    role: "Engenheiro de Software · PJ",
+    role: "Engenheiro de Software, PJ",
     period: "jun/2026 até hoje",
     description: "Único engenheiro. Reescrita da plataforma, design system multimarca, testes e CI.",
   },
   {
     company: "ArqDoor",
-    role: "Engenheiro de Software · PJ",
+    role: "Engenheiro de Software, PJ",
     period: "abr/2025 até hoje",
     description: "App mobile em React Native e Expo, frontend web em React e Vite, APIs em Node.js.",
   },
   {
     company: "EGP Ind. e Com. de Equipamentos Eletrônicos",
-    role: "Engenheiro de Software · PJ",
+    role: "Engenheiro de Software, PJ",
     period: "ago/2023 até hoje",
     description:
       "Novo app de controle dos equipamentos em React Native com Bluetooth Low Energy; sistemas internos em React e Node.js; site em Next.js.",
   },
   {
     company: "Zuptos",
-    role: "Desenvolvedor Frontend · PJ",
+    role: "Desenvolvedor Frontend, PJ",
     period: "nov/2025 a out/2026",
     description: "Vitrine e checkout em Next.js, React e Tailwind; migração da interface para design system.",
   },
@@ -162,6 +162,6 @@ export const DEV_SKILLS: { group: string; items: string }[] = [
 ];
 
 export const DEV_EDUCATION: string[] = [
-  "Bacharelado em Gestão da Tecnologia da Informação · UniFECAF · previsão dez/2027",
-  "Bacharelado em Sistemas de Informação · Faculdades Integradas Rio Branco · 2024 a 2025 (trancado)",
+  "Bacharelado em Gestão da Tecnologia da Informação na UniFECAF, previsão dez/2027",
+  "Bacharelado em Sistemas de Informação nas Faculdades Integradas Rio Branco, 2024 a 2025 (trancado)",
 ];
