@@ -59,7 +59,7 @@ export const allWork: Work[] = [
     liveLink: "https://app.zuptos.com.br",
     coverImageUrl: "/projects/zuptos.png",
     featured: true,
-    period: "Nov/2025 - Hoje",
+    period: "Nov/2025 - Out/2026",
   },
   {
     slug: "mtcprop-members",
@@ -72,7 +72,7 @@ export const allWork: Work[] = [
     liveLink: "https://app.mtcprop.com.br",
     coverImageUrl: "/projects/mtcprop-members.png",
     featured: true,
-    period: "Abr/2026 - Hoje",
+    period: "Jun/2026 - Hoje",
   },
   // ── Demais trabalhos ──────────────────────────────────────────────────────
   {
@@ -98,7 +98,7 @@ export const allWork: Work[] = [
     liveLink: "https://play.google.com/store/apps/details?id=br.com.egp_app&hl=pt_BR",
     coverImageUrl: null,
     featured: false,
-    period: "Ago/2023 - Abr/2025",
+    period: "Ago/2023 - Hoje",
   },
   {
     slug: "mtcprop-site",
@@ -667,7 +667,7 @@ export const hardcodedCertificates: CertificateSeedExport[] = certSeeds.map((c) 
 export const aboutContent = {
   title: "Sobre mim",
   paragraphs: [
-    "Engenheiro de software com +5 anos de experiência e especialização em front-end, unindo design de experiência e engenharia de interface (React, Next.js, TypeScript). Atuei em produtos digitais de diferentes segmentos: marketplace B2B, plataformas de infoprodutos, sistemas para arquitetura e segurança eletrônica, sempre com foco em usabilidade, performance e conversão.",
+    "Engenheiro de software com 3 anos de experiência e especialização em front-end, unindo design de experiência e engenharia de interface (React, Next.js, TypeScript). Atuei em produtos digitais de diferentes segmentos: marketplace B2B, plataformas de infoprodutos, sistemas para arquitetura e segurança eletrônica, sempre com foco em usabilidade, performance e conversão.",
     "Trabalho desde a arquitetura de componentes reutilizáveis e design systems até a integração com back-end e infraestrutura: Node.js, bancos relacionais e não-relacionais, ORMs (Prisma, Drizzle), BaaS (Supabase, Firebase), Docker, CI/CD e cloud (AWS, Vercel).",
     "Estou aberto a oportunidades remotas ou híbridas. Gosto de transformar problemas de negócio em produto que funciona, não só feature que entrega.",
   ],
@@ -675,21 +675,21 @@ export const aboutContent = {
     {
       role: "Desenvolvedor Front-end, Next.js",
       company: "Zuptos",
-      period: "Nov/2025 - Abr/2026",
+      period: "Nov/2025 - Out/2026",
       description:
         "Plataforma de infoprodutos. Construção e evolução de interfaces de venda com foco em conversão e padronização visual.",
     },
     {
       role: "Engenheiro de Software Full-Stack, React + Node",
       company: "ArqDoor",
-      period: "Abr/2025 - Abr/2026",
+      period: "Abr/2025 - Hoje",
       description:
         "SaaS para arquitetos: arquitetura, front-end web, app mobile e API (Node + Express + MySQL). Autenticação, dashboard do prestador, propostas e contratos em PDF, links compartilháveis e deploy em Docker.",
     },
     {
       role: "Desenvolvedor Full-Stack, React + Node",
       company: "EGP - Equipamentos Eletrônicos",
-      period: "Ago/2023 - Abr/2025",
+      period: "Ago/2023 - Hoje",
       description:
         "Sistemas internos, site institucional, SEO/Google Ads, design e estruturação de app mobile, materiais visuais.",
     },
@@ -698,7 +698,7 @@ export const aboutContent = {
     {
       degree: "Bacharelado, Gestão da Tecnologia da Informação",
       school: "UniFECAF",
-      period: "Jan/2026 - Jan/2027",
+      period: "Jan/2026 - Dez/2027",
     },
     {
       degree: "Bacharelado, Gestão de Sistemas de Informação",
@@ -865,8 +865,8 @@ const timelineSeeds: TimelineSeed[] = [
     icon: "GraduationCap",
   },
   {
-    dateLabel: "Abr/2026",
-    sortDate: "2026-04-01",
+    dateLabel: "Jun/2026",
+    sortDate: "2026-06-01",
     title: "MTCprop: Área de Membros",
     description:
       "Construção da área de membros da MTCprop em Next.js 16 + NestJS + Supabase. Stack moderna e auth gerenciado.",

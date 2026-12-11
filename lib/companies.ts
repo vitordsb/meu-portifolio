@@ -80,7 +80,7 @@ export const COMPANIES: Company[] = [
       pt: "O painel do produtor, a jornada do afiliado e os checkouts que o próprio produtor edita, pensados pra vender mais.",
       en: "The creator dashboard, the affiliate journey and checkouts the creator can edit, built to sell more.",
     },
-    period: "Jun/2026 - Hoje",
+    period: "Nov/2025 - Out/2026",
     links: [
       { kind: "site", url: "https://zuptos.com.br" },
       { kind: "instagram", url: "https://www.instagram.com/zuptos/" },
@@ -119,7 +119,7 @@ export const COMPANIES: Company[] = [
       pt: "Uma área de membros única, onde o trader vê tudo do próprio plano, do desenho das telas ao funcionamento por trás.",
       en: "A single members area where traders see everything about their plan, from screen design to everything behind it.",
     },
-    period: "Abr/2026 - Hoje",
+    period: "Jun/2026 - Hoje",
     links: [
       { kind: "instagram", url: "https://www.instagram.com/mtcprop/" },
       { kind: "whatsapp", url: "https://wa.me/message/MIG7GAAXP7J6K1" },
@@ -162,7 +162,7 @@ export const COMPANIES: Company[] = [
       pt: "A plataforma inteira, no computador e no celular: propostas, contratos, conversas e pagamentos num lugar só, com o app publicado na loja.",
       en: "The whole platform, on desktop and mobile: proposals, contracts, messages and payments in one place, with the app published in the store.",
     },
-    period: "Abr/2025 - Abr/2026",
+    period: "Abr/2025 - Hoje",
     links: [{ kind: "whatsapp", url: "https://wa.me/message/WYONYONWQG5XG1" }],
     products: [
       {
@@ -202,7 +202,7 @@ export const COMPANIES: Company[] = [
       pt: "Os sistemas internos, o site da empresa e a estrutura da plataforma de controle à distância, do aplicativo ao servidor.",
       en: "The internal systems, the company website and the structure of the remote-control platform, from the app to the server.",
     },
-    period: "Jan/2022 - Dez/2023",
+    period: "Ago/2023 - Hoje",
     products: [
       {
         slug: "egp-iot",
