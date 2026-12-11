@@ -144,7 +144,7 @@ export default function DevPage() {
         >
           <div className="lg:pb-4">
             <h1 id="hero-title" className="text-lg font-semibold">
-              {name}, engenheiro de software frontend e mobile
+              Engenheiro de software frontend e mobile
             </h1>
             <p className={`${display} mt-6 max-w-[17ch] text-[clamp(2.6rem,5.8vw,5rem)] font-semibold leading-[1.02] tracking-[-0.015em]`}>
               Reescrevi sozinho a plataforma de uma mesa de trading e desliguei o sistema antigo em outubro de 2026.
@@ -182,13 +182,13 @@ export default function DevPage() {
             <p className="text-sm text-on-surface-variant">Construindo produtos hoje para</p>
             <ul className="flex flex-wrap items-center gap-3">
               {COMPANY_LOGOS.map((l) => (
-                <li key={l.alt} className="rounded-xl bg-white px-4 py-2.5 ring-1 ring-black/5">
+                <li key={l.alt} className="rounded-md bg-white px-3 py-2 ring-1 ring-black/5 sm:px-4 sm:py-2.5">
                   <Image
                     src={l.src}
                     alt={l.alt}
                     width={l.width}
                     height={l.height}
-                    className="h-8 w-auto grayscale"
+                    className="h-6 w-auto grayscale sm:h-8"
                   />
                 </li>
               ))}
